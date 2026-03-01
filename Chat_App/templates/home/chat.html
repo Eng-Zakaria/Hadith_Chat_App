@@ -1,0 +1,141 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% comment %} <link rel="stylesheet" href="text.css"> {% endcomment %}
+    <link href="{% static 'css/chat-hadith.css' %}" rel="stylesheet">
+    <style>
+      html {
+        scroll-behavior: smooth;
+    }
+      .panel-footer {
+          position: relative;
+          bottom: 0;
+          left: 0;
+          width: 100%;
+          height: 100px; /* يمكنك تعديل ارتفاع حسب الحاجة */
+          z-index: 999;
+      }
+  
+      .form-control {
+          position: relative;
+      }
+  
+      .btn-fixed {
+          position: relative;
+      }
+  </style>
+ 
+
+    <title>Estedlal</title>
+    <link rel="icon" type="image/png" href="{% static 'img\logo.png' %}">
+</head>
+<body>
+    <div class="container bootstrap snippets bootdeys">
+        <div class="col-md-7 col-xs-12 col-md-offset-2">
+          <!-- Panel Chat -->
+          <div class="panel" id="chat">
+            <div class="panel-heading" style=" display: flex;
+            align-items: center; ">
+              <h3 class="panel-title">
+                <i class="icon wb-chat-text" aria-hidden="true"></i> Estedlal
+              </h3>
+              <a style="margin-left: 1250px;" href="{% url  'home' %}">
+                <img src="{% static 'img/logout.png' %}" alt="Logout">
+            </a>
+            </div>
+
+
+
+            <div class="panel-body">
+              <div class="chats">
+                {% block content %}
+               {% for post in posts %}
+
+                <div class="chat">
+                  <div class="chat-avatar">
+                    <a class="avatar avatar-online" data-toggle="tooltip" href="#" data-placement="right" title="" data-original-title="June Lane" >
+                        <img src="{% static 'img/user.png' %}" alt=''  > 
+                        {% comment %} <img src="https://bootdey.com/img/Content/avatar/avatar1.png" alt="..."> {% endcomment %}
+                      <i></i>
+                    </a>
+                  </div>
+                  <div class="chat-body">
+                    <div class="chat-content">
+                      <p>
+                        {% comment %} Good morning, sir.
+                        <br>What can I do for you? {% endcomment %}
+                        {{ post.question_text }}
+                      </p>
+                      <!-- <time class="chat-time" datetime="2015-07-01T11:37">11:37:08 am</time> -->
+                    </div>
+                  </div>
+                </div>
+
+
+
+                <div class="chat chat-left">
+                  <div class="chat-avatar">
+                    <a class="avatar avatar-online" data-toggle="tooltip" href="#" data-placement="left" title="" data-original-title="Edward Fletcher">
+                      <img src="{% static 'img/logo.png' %}" alt='' > 
+                      {% comment %} <img src="{% static 'img/the-logo.png.png' %}" alt='' >  {% endcomment %}
+                        {% comment %} <img src="https://bootdey.com/img/Content/avatar/avatar2.png" alt="..."> {% endcomment %}
+                      <i></i>
+                    </a>
+                  </div>
+                  <div class="chat-body">
+                    <div class="chat-content">
+                      <p>
+                        {{ post.answer_text }}
+                      </p>
+                      <!-- <time class="chat-time" datetime="2015-07-01T11:39">11:39:57 am</time> -->
+                    </div>
+                  </div>
+                </div>
+
+                {% endfor %}
+                {% endblock %}
+                
+
+              </div>
+            </div>
+            
+            
+            
+            <div class="panel-footer">
+             <form method="POST" action="{% url  'answer' %}">
+                {% csrf_token %} 
+
+                {% comment %} <label for="question">Your Question:</label> {% endcomment %}
+    <input style="font-size: 18px; padding: 15px; width: 80%; box-sizing: border-box; display: inline-block;" class="form-control" type="text" id="question" name="question" placeholder="your question">
+    <button id="scrollToSubmit" style="font-size: 18px; padding: 15px; width: 10%; box-sizing: border-box; background-color: rgb(74, 152, 207); display: inline-block;" class="btn btn-primary btn-fixed" type="submit">Ask</button>
+            </form>
+
+
+              {% comment %} <form>
+                <div class="input-group">
+                  <input type="text" class="form-control" placeholder="Say something">
+                  <span class="input-group-btn">
+                    <button class="btn btn-primary" type="button">Send</button>
+                  </span>
+                </div>
+              </form> {% endcomment %}
+            </div>
+          </div>
+          <!-- End Panel Chat -->
+        </div>
+        </div>
+        <script>
+          // انتظر حتى يتم تحميل الصفحة بالكامل
+          window.onload = function() {
+              // حدد زر الـ Submit للتمرير اليه
+              var scrollToSubmit = document.getElementById('scrollToSubmit');
+  
+              // قم بتنفيذ التمرير إلى زر الـ Submit
+              scrollToSubmit.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          };
+      </script>
+</body>
+</html> 

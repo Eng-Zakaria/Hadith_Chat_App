@@ -1,0 +1,422 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-COMPATIBLE" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estidlale</title>
+    <link rel="icon" type="image/png" href="{% static 'img\logo.png' %}">
+
+    {% comment %} <link rel="stylesheet" href="Estidlale.css"> {% endcomment %}
+    <link href="{% static 'css/Estidlale.css' %}?v=1" rel="stylesheet">
+    <link rel="stylesheet"href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        .custom-alert {
+            background-color: #ffe5e5;
+            color: #c00;
+            border: 1px solid #c00;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        /* styles.css (external CSS file) */
+
+.error-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(255, 0, 0, 0.8); /* خلفية حمراء شفافة */
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    z-index: 1000; /* للعرض فوق الصفحة الأساسية */
+}
+        
+
+    </style>
+</head>
+<body>
+    <header>
+        <!-- أينما تريد ظهور رسالة الخطأ -->
+{% if error_message %}
+<script>
+    
+
+    alert("{{ error_message }}");
+</script>
+{% endif %}  
+
+{% if return_url %}
+
+    <script>
+        window.location.href = "{% url 'home' %}";
+        
+
+    </script>
+{% endif %} 
+
+
+
+
+        <a class="logo">Estedlal</a>
+        <div class="bx bx-menu" id="menu-icon"></div>
+
+        <ul class="navbar">
+            <li><a href="#home">home</a></li>
+            <li><a href="#log in">sign in</a></li>
+            <li><a href="#about us">about us</a></li>
+            <li><a href="#contact us">contact us</a></li>
+            <li><a href="#our services">our services</a></li>
+            <li><a href="#hadith">hadith</a></li>
+
+        </ul>
+    </header>
+    
+    <!--home section-->
+    <section class="home" id="home" > 
+  
+
+    </section>
+            
+    <!--log in section-->
+    <section class="log in" id="log in" > 
+        <div class="container">
+            <div class="content-of-container">
+                <div class="text-sci">
+                    <h2>Welcome ! <br>to our website</h2>
+                </div>
+
+            </div>
+    
+            <div class="logreg-box">
+                <div class="form-box login">
+                    {% comment %} <form method="POST" action="{% url 'login'   %}"> {% endcomment %}
+                    <form method="POST" action="{% url 'login' %}" >
+                        {% csrf_token %}
+                        
+                        <h2>Sign In</h2>
+                        <div class="input-box">
+                            <span class="icon">
+                                <i class="bx bxs-envelope"></i>
+                            </span>
+                            <input type="email" name="email"  id="email" required>
+                            <label>Email</label>
+                        </div>
+    
+                        <div class="input-box">
+                            <span class="icon">
+                                <i class="bx bxs-lock-alt"></i>
+                            </span>
+                            <input type="password" name="password" id="password" required>
+                            <label>Password</label>
+                        </div>
+                        <input class="loginBtn" type="submit" value="Sign In">
+                        {% comment %} <button class="loginBtn" type="button" onclick="auth()">Sign In</button> {% endcomment %}
+    
+                        <div class="login-register">
+                            <p>Don't have an account? 
+                                <a class="register-link">Sign up</a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+    
+    
+    
+                <div class="form-box register">
+                   
+                   
+                    <form method="POST" onsubmit="return validatePassword()">
+                        {% csrf_token %}
+
+
+                        <h2>Sign Up</h2>
+    
+                        <div class="input-box">
+                            <span class="icon">
+                                <i class="bx bxs-user"></i>
+                            </span>
+                            <input type="text" name="username" required>
+                            <label>User Name</label>
+                        </div>
+                        
+                        <div class="input-box">
+                            <span class="icon">
+                                <i class="bx bxs-envelope"></i>
+                            </span>
+                            <input type="email" name="email" required>
+                            <label>Email</label>
+                        </div>
+    
+                        <div class="input-box">
+                            <span class="icon">
+                                <i class="bx bxs-lock-alt"></i>
+                            </span>
+                            <input id="password1" type="password" name="password" required>
+                            <label>Password</label>
+                        </div>
+                        <input class="signupBtn" type="submit" value="Sign up">
+                        {% comment %} <button class="signupBtn">Sign up</button> {% endcomment %}
+    
+                        <div class="login-register">
+                            <p>Already have an account? 
+                                <a class="login-link">Sign In</a>
+                            </p>
+                        </div>
+                
+                   
+                   
+                    </form>
+
+
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--about us section-->
+    <section class="about us" id="about us">
+        <div class="about-img">
+            <img src="{% static 'img/sebha-about us.png' %}" alt='' > 
+            {% comment %} <img src="sebha-about us.png" alt=""> {% endcomment %}
+        </div>
+
+        <div class="about-text">
+            <h2>The <span>Estidlal</span> website aims to use artificial intelligence techniques 
+                to extract accurate answers to questions related 
+                to the Quran and Sunnah. 
+            </h2>
+            <p>The website integrates modern technology to provide an effective solution to 
+                the challenges of researching in authoritative sources. 
+            </p>
+            <p>
+                The website also aims to enhance the experience of researchers and students of knowledge in extracting 
+                accurate and reliable answers from the Quran and Sunnah.
+            </p>
+        </div>
+    </section>
+
+    
+    <!--contact us section-->
+    <section class="contact us" id="contact us">
+        <div class="heading">
+            <span>contact us</span>
+            <h1>
+                Head Supervisor : Dr.Ensaf Hussein
+            </h1>
+            <h2>
+                Ph.D Computer Science 10 years of experience in NLP
+            </h2>            
+        </div>
+
+        <div class="contact_box">
+            <div class="profile">
+               <img src="{% static 'img/zakaria.jpeg' %}" >  
+                {% comment %} <img src="zakaria.jpeg"> {% endcomment %}
+                <div class="info">
+                    <h2 class="name">Mohamed Zakaria</h2>
+                    <a href="mailto:dev.zakarya@gmail.com">dev.zakarya@gmail.com</a>
+                    <div class="contact_icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile">
+                <img src="{% static 'img/moheamed-ashraf.jpg' %}" > 
+                {% comment %} <img src="moheamed-ashraf.jpg"> {% endcomment %}
+                <div class="info">
+                    <h2 class="name">Mohamed Ashraf</h2>
+                    <a href="mailto:m.ashraf.20162002@gmail.com">m.ashraf.20162002@gmail.com</a>
+                    <div class="contact_icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile">
+                <img src="{% static 'img/marwa-asaad.jpeg' %}" > 
+                {% comment %} <img src="marwa-asaad.jpeg"> {% endcomment %}
+                <div class="info">
+                    <h2 class="name">Marwa Asaad</h2>
+                    <a href="mailto:marwaas3d@gmail.com">marwaas3d@gmail.com</a>
+                    <div class="contact_icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile">
+                <img src="{% static 'img/maher.jpeg' %}" > 
+                {% comment %} <img src="maher.jpeg"> {% endcomment %}
+                <div class="info">
+                    <h2 class="name">Mohamed Maher</h2>
+                    <a href="mailto:mohamedmaher15320003@gmail.com">mohamedmaher15320003@gmail.com</a>
+                    <div class="contact_icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile">
+                <img src="{% static 'img/mostafa.jpg' %}" > 
+                {% comment %} <img src="mostafa.jpg"> {% endcomment %}
+                <div class="info">
+                    <h2 class="name">Mostafa Kamal</h2>
+                    <a href="mailto:Mostafakamal2252002@gmail.com">Mostafakamal2252002@gmail.com</a>
+                    <div class="contact_icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile">
+                <img src="{% static 'img/ahmed ashraf.jpeg' %}" > 
+                {% comment %} <img src="ahmed ashraf.jpeg"> {% endcomment %}
+                <div class="info">
+                    <h2 class="name">Ahmed Ashraf</h2>
+                    <a href="mailto:ahmedashraft7@gmail.com">ahmedashraft7@gmail.com</a>
+                    <div class="contact_icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+        <!--our-services section-->
+        <section class="our services" id="our services">
+        <div class="design">
+            <div class="cover cover-left"></div>
+            <div class="cover cover-right"></div>
+
+                <div class="book">
+                    <div class="book-page page-left">
+                        <div class="first-page">
+                            <img src="{% static 'img/sunnah.png' %}" alt='' >
+                    {% comment %} <img src="sunnah.png" alt=""> {% endcomment %}
+                    <h1>Sunnah</h1>
+                    <h3>اللهم صّلِ وسَلّمْ عَلۓِ نَبِيْنَامُحَمد ﷺ</h3>
+                    <p>Finding intelligent solutions for Hadith research using a question, phrase, or word,
+                        facilitating and speeding up the search process in religious sources
+                    </p>
+                        </div>
+                    </div> 
+            
+                    <div class="book-page page-right turn" id="turn-1">
+                        <div class="page-front">
+                            <img src="{% static 'img/quraan.png' %}" alt='' >
+                            {% comment %} <img src="quraan.png" alt=""> {% endcomment %}
+                            <h1>Quraan</h1>
+                            <p>
+                                Providing accurate and reliable answers to Quranic questions and enhancing 
+                                the experience of students and researchers in the field of Islamic studies.
+                            </p>
+
+                            <span class="nextprev-btn" data-page="turn-1">
+                            <i class='bx bx-chevron-right'></i>
+                            </span>
+                        </div>
+                    <!--2-->
+                    <div class="page-back">
+                        <h2>
+                            Providing a reliable source of legitimate information, promoting accurate understanding of the Islamic religion,
+                            and offering answers based on original Sharia texts.
+                        </h2>
+                        <p>_________________________________________</p>
+                        <h3>
+                            We provide a search tool for religious texts,
+                            including the entire Quran and Hadith from the six authentic collections of Sahih books.
+                            We offer accurate and prompt answers to religious questions regarding the Quran and Hadith, aiming to enhance understanding of the religious context and expedite responses.
+                        </h3>
+                        <p>_________________________________________________</p>
+                        <h4>
+                            We contribute to promoting accurate understanding of the Islamic religion and providing 
+                            answers based on the original Sharia texts.
+                        </h4>
+                        <span class="nextprev-btn back" data-page="turn-1">
+                            <i class='bx bx-chevron-left'></i>
+                        </span>
+                        
+                    </div>
+            </div>
+        </div>
+    </div>
+
+        </section>
+
+
+        <!--hadith section-->
+        <section class="hadith" id="hadith">
+            <div class="wrapper">
+                <div class="content">
+                    <div class="hadith-area">
+                    <i class="fas fa-quote-left"></i>
+                    <p class="hadithh">سيأتيكُم أقوامٌ يطلبونَ العِلمَ فإذا 
+                        رأيتُموهم فقولوا لَهُم مَرحبًا 
+                        مَرحبًا بوصيَّةِ رسولِ اللَّهِ صلَّى اللَّهُ عليهِ وسلَّمَ واقْنوهُم
+                    </p>
+                    <i class="fas fa-quote-right"></i>
+                    </div>
+                        <div class="author">
+                            <span>__
+                                <span class="name">اللهم صّلِ وسَلّمْ عَلۓِ نَبِيْنَامُحَمد ﷺ
+                                </span>
+                            </span>
+                        </div>
+                </div>
+                <div class="buttons">
+                    <div class="features">
+
+                        <button class="newhadithBtn">New Hadith</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <script src="{% static 'js/Estidlale.js' %}?v=1"></script>
+    {% comment %} <script src="Estidlale.js"></script> {% endcomment %}
+    <!-- فوق النهاية المفتوحة لل body -->
+    <script>
+        function validatePassword() {
+             var password = document.getElementById("password1").value;
+             if (password.length < 8) {
+                 alert("Password must be at least 8 characters long.");
+                 return false; // توقف عن إرسال النموذج
+             }
+             return true; // استمر في إرسال النموذج
+         } 
+
+         
+
+      
+     </script>
+     <!-- JavaScript code to display the error message -->
+    <script>
+    // Function to show the error message
+    function displayErrorMessage() {
+        document.getElementById('errorMessage').style.display = 'block'; // Show the error message
+    }
+
+    // Function to hide the error message
+    function hideErrorMessage() {
+        document.getElementById('errorMessage').style.display = 'none'; // Hide the error message
+    }
+
+    // Call the function to display the error message if return_url exists
+    {% if return_url %}
+        displayErrorMessage();
+    {% endif %}
+    </script>
+
+
+</body>
+
+</body>
+</html>
