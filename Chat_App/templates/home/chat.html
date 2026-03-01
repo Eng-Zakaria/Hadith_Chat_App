@@ -26,6 +26,43 @@
       .btn-fixed {
           position: relative;
       }
+
+      /* Mobile responsiveness */
+      @media (max-width: 768px) {
+          .col-md-7 {
+              width: 100% !important;
+              margin: 0 !important;
+              padding: 0 10px;
+          }
+          
+          .panel-heading {
+              flex-direction: column !important;
+              gap: 10px;
+              align-items: stretch !important;
+          }
+          
+          .panel-heading > div:first-child {
+              text-align: center;
+          }
+          
+          .panel-heading > div:last-child {
+              justify-content: center;
+              flex-wrap: wrap;
+          }
+          
+          .panel-footer form > div {
+              flex-direction: column !important;
+              gap: 10px !important;
+          }
+          
+          .panel-footer input {
+              width: 100% !important;
+          }
+          
+          .panel-footer button {
+              width: 100% !important;
+          }
+      }
   </style>
  
 
@@ -38,18 +75,45 @@
           <!-- Panel Chat -->
           <div class="panel" id="chat">
             <div class="panel-heading" style=" display: flex;
-            align-items: center; ">
-              <h3 class="panel-title">
-                <i class="icon wb-chat-text" aria-hidden="true"></i> Estedlal
-              </h3>
-              <a style="margin-left: 1250px;" href="{% url  'home' %}">
-                <img src="{% static 'img/logout.png' %}" alt="Logout">
-            </a>
+            align-items: center; justify-content: space-between;">
+              <div>
+                  <h3 class="panel-title">
+                    <i class="icon wb-chat-text" aria-hidden="true"></i> Estedlal
+                  </h3>
+                  {% if user_name %}
+                      <span style="margin-left: 20px; color: #666;">Welcome, {{ user_name }}</span>
+                  {% endif %}
+              </div>
+              <div style="display: flex; align-items: center; gap: 15px;">
+                  <form method="GET" action="{% url 'search_history' %}" style="display: flex; align-items: center; margin: 0;">
+                      <input type="text" 
+                             name="q" 
+                             value="{{ search_query|default:'' }}" 
+                             placeholder="Search chat history..." 
+                             style="padding: 5px 10px; border: 1px solid #ddd; border-radius: 15px; margin-right: 5px;">
+                      <button type="submit" style="background: none; border: none; cursor: pointer;">
+                          <i class="fas fa-search"></i>
+                      </button>
+                  </form>
+                  {% if search_query %}
+                      <a href="{% url 'answer' %}" style="color: #666; text-decoration: none;">
+                          <i class="fas fa-times"></i> Clear
+                      </a>
+                  {% endif %}
+                  <a href="{% url 'logout' %}" style="text-decoration: none;">
+                    <img src="{% static 'img/logout.png' %}" alt="Logout" title="Logout" style="width: 24px; height: 24px;">
+                  </a>
+              </div>
             </div>
 
 
 
             <div class="panel-body">
+              {% if search_query %}
+                  <div style="padding: 10px; background: #f0f8ff; border-radius: 5px; margin-bottom: 10px; text-align: center;">
+                      <small>Search results for "{{ search_query }}" ({{ posts|length }} found)</small>
+                  </div>
+              {% endif %}
               <div class="chats">
                 {% block content %}
                {% for post in posts %}
@@ -105,13 +169,26 @@
             
             
             <div class="panel-footer">
-             <form method="POST" action="{% url  'answer' %}">
+             <form method="POST" action="{% url  'answer' %}" id="chatForm">
                 {% csrf_token %} 
 
-                {% comment %} <label for="question">Your Question:</label> {% endcomment %}
-    <input style="font-size: 18px; padding: 15px; width: 80%; box-sizing: border-box; display: inline-block;" class="form-control" type="text" id="question" name="question" placeholder="your question">
-    <button id="scrollToSubmit" style="font-size: 18px; padding: 15px; width: 10%; box-sizing: border-box; background-color: rgb(74, 152, 207); display: inline-block;" class="btn btn-primary btn-fixed" type="submit">Ask</button>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <input style="font-size: 16px; padding: 12px; flex: 1; box-sizing: border-box; border: 1px solid #ddd; border-radius: 25px;" 
+                           class="form-control" 
+                           type="text" 
+                           id="question" 
+                           name="question" 
+                           placeholder="Ask about Islamic teachings..."
+                           autocomplete="off">
+                    <button id="submitBtn" 
+                            style="font-size: 16px; padding: 12px 20px; box-sizing: border-box; background-color: #4a98cf; color: white; border: none; border-radius: 25px; cursor: pointer; transition: background-color 0.3s;" 
+                            class="btn btn-primary" 
+                            type="submit">
+                        <i class="fas fa-paper-plane"></i> Send
+                    </button>
+                </div>
             </form>
+            </div>
 
 
               {% comment %} <form>
@@ -128,14 +205,47 @@
         </div>
         </div>
         <script>
-          // انتظر حتى يتم تحميل الصفحة بالكامل
-          window.onload = function() {
-              // حدد زر الـ Submit للتمرير اليه
-              var scrollToSubmit = document.getElementById('scrollToSubmit');
-  
-              // قم بتنفيذ التمرير إلى زر الـ Submit
-              scrollToSubmit.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          };
+          function showNotification(message, type) {
+              const notification = document.createElement('div');
+              const bgColor = type === 'error' ? '#f44336' : '#4CAF50';
+              notification.style.cssText = 'position: fixed; top: 20px; right: 20px; background: ' + bgColor + '; color: white; padding: 15px 20px; border-radius: 5px; z-index: 1000; animation: slideIn 0.3s ease-out; max-width: 300px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);';
+              notification.textContent = message;
+              document.body.appendChild(notification);
+              setTimeout(function() {
+                  notification.style.animation = 'slideOut 0.3s ease-out';
+                  setTimeout(function() { notification.remove(); }, 300);
+              }, 3000);
+          }
+
+          // Form submission with loading state
+          document.getElementById('chatForm').addEventListener('submit', function(e) {
+              const submitBtn = document.getElementById('submitBtn');
+              const questionInput = document.getElementById('question');
+              
+              if (!questionInput.value.trim()) {
+                  e.preventDefault();
+                  showNotification('Please enter a question', 'error');
+                  return;
+              }
+              
+              // Show loading state
+              submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+              submitBtn.disabled = true;
+              questionInput.disabled = true;
+          });
+
+          // Auto-scroll to bottom on load
+          window.addEventListener('load', function() {
+              const chatsContainer = document.querySelector('.chats');
+              if (chatsContainer) {
+                  chatsContainer.scrollTop = chatsContainer.scrollHeight;
+              }
+          });
+
+          // Add CSS animations
+          const style = document.createElement('style');
+          style.textContent = '@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } } @keyframes slideOut { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100%); opacity: 0; } } .chat { animation: fadeInUp 0.3s ease-out; } @keyframes fadeInUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }';
+          document.head.appendChild(style);
       </script>
 </body>
 </html> 

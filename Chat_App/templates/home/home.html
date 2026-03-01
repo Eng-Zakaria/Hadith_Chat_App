@@ -42,23 +42,22 @@
 <body>
     <header>
         <!-- أينما تريد ظهور رسالة الخطأ -->
-{% if error_message %}
-<script>
-    
-
-    alert("{{ error_message }}");
-</script>
-{% endif %}  
-
-{% if return_url %}
-
-    <script>
-        window.location.href = "{% url 'home' %}";
-        
-
-    </script>
-{% endif %} 
-
+        {% if messages %}
+            {% for message in messages %}
+                <script>
+                    {% if message.tags == 'error' %}
+                        alert("{{ message }}");
+                    {% elif message.tags == 'success' %}
+                        // Show success message in a better way
+                        const successDiv = document.createElement('div');
+                        successDiv.style.cssText = 'position: fixed; top: 20px; right: 20px; background: #4CAF50; color: white; padding: 15px; border-radius: 5px; z-index: 1000; animation: slideIn 0.3s ease-out;';
+                        successDiv.textContent = "{{ message }}";
+                        document.body.appendChild(successDiv);
+                        setTimeout(() => successDiv.remove(), 3000);
+                    {% endif %}
+                </script>
+            {% endfor %}
+        {% endif %} 
 
 
 
