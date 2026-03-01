@@ -61,6 +61,16 @@ local_settings.py
 db.sqlite3
 db.sqlite3-journal
 
+# Virtual environment specific files
+pyvenv.cfg
+Include/
+Lib/
+Scripts/
+
+# Project specific
+Chat_App/db.sqlite3
+Chat_App/db.sqlite3-journal
+
 # Flask stuff:
 instance/
 .webassets-cache
@@ -225,3 +235,28 @@ yarn-error.log*
 api_keys.txt
 credentials.json
 .secrets
+
+# Additional project specific ignores
+# IDE and editor files
+*.sublime-project
+*.sublime-workspace
+.vscode/settings.json
+.vscode/tasks.json
+.vscode/launch.json
+.vscode/extensions.json
+.vscode/*.code-snippets
+
+# Windows specific
+Desktop.ini
+
+# Mac specific
+.AppleDouble
+.LSOverride
+
+# Linux specific
+*~
+
+# Backup files
+*.bak
+*.backup
+*.old
